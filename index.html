@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cookies for a Cause</title>
+  <style>
+    :root {
+      --pink: #ff8fab;
+      --light-pink: #ffe5ec;
+      --cookie: #d08b45;
+      --brown: #6b3e26;
+      --cream: #fff7e6;
+      --red: #ff4d6d;
+      --green: #4caf50;
+      --blue: #7cc9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #fff8dc);
+      color: #4a2c2a;
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(122, 72, 72, 0.18);
+      border: 4px solid #ffd6e0;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--red);
+      font-size: 2.3rem;
+      margin: 8px 0 4px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 18px;
+      border: 3px dashed #ffc2d1;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #ffc2d1;
+      font-size: 1rem;
+      margin-top: 5px;
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #ff758f, #ffb703);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #c75c74;
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #c75c74;
+    }
+
+    .investor-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .result-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+      border: 2px solid #ffd6e0;
+      font-size: 1.05rem;
+    }
+
+    .big-number {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: var(--red);
+    }
+
+    .jar-area {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(#e8f7ff, #fff);
+      border: 3px solid #bde0fe;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 18px;
+    }
+
+    .jar {
+      position: relative;
+      width: 150px;
+      height: 170px;
+      border: 6px solid #8ecae6;
+      border-top: 0;
+      border-radius: 0 0 35px 35px;
+      background: rgba(173, 216, 230, 0.28);
+      overflow: hidden;
+    }
+
+    .jar:before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      width: 100px;
+      height: 26px;
+      border: 6px solid #8ecae6;
+      border-bottom: 0;
+      border-radius: 20px 20px 0 0;
+      background: white;
+    }
+
+    .fill {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(#ffcad4, #ff4d6d);
+      transition: height 0.8s ease;
+    }
+
+    .jar-label {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      top: 64px;
+      font-weight: bold;
+      color: #4a2c2a;
+      z-index: 2;
+      font-size: 1rem;
+    }
+
+    .coin {
+      position: absolute;
+      top: -35px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: gold;
+      border: 3px solid #e6a700;
+      animation: drop 1s ease-in forwards;
+      z-index: 5;
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(230px) rotate(360deg); opacity: 0.2; }
+    }
+
+    .goal-wrap {
+      margin-top: 14px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      border: 2px solid #bde0fe;
+    }
+
+    .goal-bar {
+      height: 28px;
+      background: #e9ecef;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid #caf0f8;
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #80ed99, #ff4d6d);
+      transition: width 0.8s ease;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 25px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: #fff3b0;
+      border: 2px solid #d08b45;
+      color: #6b3e26;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: bold;
+      transform: scale(0);
+      animation: pop 0.35s ease forwards;
+    }
+
+    @keyframes pop {
+      to { transform: scale(1); }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 2px solid #ffd6e0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #ffcad4;
+      color: #4a2c2a;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      color: #7a4f4f;
+      font-size: 0.95rem;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 8px;
+      }
+
+      .app {
+        padding: 14px;
+        border-radius: 20px;
+        border-width: 3px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+        line-height: 1.2;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      label {
+        font-size: 0.95rem;
+      }
+
+      input {
+        font-size: 1.05rem;
+        padding: 14px;
+      }
+
+      button {
+        position: sticky;
+        bottom: 10px;
+        z-index: 20;
+        font-size: 1.05rem;
+        padding: 15px;
+      }
+
+      .investor-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        background: #fff;
+        padding: 10px;
+        border-radius: 14px;
+        border: 2px solid #ffe5ec;
+      }
+
+      .jar-area {
+        height: 210px;
+      }
+
+      .jar {
+        width: 125px;
+        height: 145px;
+      }
+
+      .jar:before {
+        left: 14px;
+        width: 85px;
+      }
+
+      .jar-label {
+        top: 54px;
+        font-size: 0.9rem;
+      }
+
+      .big-number {
+        display: block;
+        margin-top: 3px;
+        font-size: 1.25rem;
+      }
+
+      .result-box {
+        font-size: 0.98rem;
+      }
+
+      .badges {
+        gap: 8px;
+      }
+
+      .badge {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+      }
+
+      table {
+        min-width: 520px;
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+
+      .footer-note {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      .app {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .jar-area {
+        height: 190px;
+      }
+
+      .goal-fill {
+        font-size: 0.85rem;
+      }
+    }
+  
+/* iPhone optimization */
+body{
+  -webkit-text-size-adjust:100%;
+}
+
+input, button, select {
+  font-size:16px !important; /* prevents iPhone zoom on focus */
+}
+
+.app{
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+
+@supports (padding:max(0px)) {
+  body{
+    padding-left:max(8px, env(safe-area-inset-left));
+    padding-right:max(8px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 430px){
+  button{
+    position:fixed !important;
+    left:10px;
+    right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:auto !important;
+    border-radius:18px;
+  }
+
+  .card:last-of-type{
+    padding-bottom:110px;
+  }
+
+  table{
+    min-width:480px;
+  }
+
+  .jar-area{
+    height:180px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <main class="app">
+    <h1>🍪 Cookies for a Cause ❤️</h1>
+    <p class="subtitle">Type your money numbers and this cookie calculator does the math instantly!</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Money In</h2>
+
+        <label for="totalSales">Total money earned from cookies</label>
+        <input id="totalSales" type="number" min="0" step="0.01" placeholder="Example: 120" />
+
+        <label for="charityPercent">Percent to charity</label>
+        <input id="charityPercent" type="number" min="0" max="100" step="1" value="20" />
+
+        <label for="charityGoal">Charity goal</label>
+        <input id="charityGoal" type="number" min="1" step="1" value="50" />
+
+        <h2>2. Investors</h2>
+        <div id="investors"></div>
+
+        <button onclick="calculate()">Calculate Cookie Money 🍪</button>
+      </section>
+
+      <section class="card">
+        <h2>Charity Jar ❤️</h2>
+        <div class="jar-area" id="jarArea">
+          <div class="jar">
+            <div class="fill" id="jarFill"></div>
+            <div class="jar-label" id="jarLabel">$0 donated</div>
+          </div>
+        </div>
+
+        <div class="goal-wrap">
+          <strong>Charity Goal Meter: Goal $<span id="goalText">50</span></strong>
+          <div class="goal-bar">
+            <div class="goal-fill" id="goalFill">0%</div>
+          </div>
+        </div>
+
+        <h2>Cookie Badges 🍪</h2>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>Final Answer</h2>
+      <div class="result-box">
+        <p>Total money collected: <span class="big-number" id="totalCollected">$0.00</span></p>
+        <p>Money for charity: <span class="big-number" id="charityMoney">$0.00</span></p>
+        <p>Business profit after charity and paying investors back: <span class="big-number" id="profitMoney">$0.00</span></p>
+        <p>Each investor gets equal profit: <span class="big-number" id="profitEach">$0.00</span></p>
+      </div>
+
+      <h2>Investor Money + Profit Table</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Investor</th>
+              <th>Money Invested</th>
+              <th>Profit Share</th>
+              <th>Total Gets Back</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="4">Fill in the numbers and click calculate!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">Made with cookies, kindness, and smart business math 💕</p>
+  </main>
+
+  <script>
+    const investorNames = ["N", "Friend 1", "Friend 2", "Friend 3"];
+
+    function money(num) {
+      return "$" + Number(num || 0).toFixed(2);
+    }
+
+    function buildInvestorInputs() {
+      const box = document.getElementById("investors");
+      box.innerHTML = "";
+
+      investorNames.forEach((name, index) => {
+        const row = document.createElement("div");
+        row.className = "investor-row";
+        row.innerHTML = `
+          <input id="name${index}" value="${name}" placeholder="Investor name" />
+          <input id="invest${index}" type="number" min="0" step="0.01" placeholder="Money invested" />
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function dropCoins() {
+      const jarArea = document.getElementById("jarArea");
+      for (let i = 0; i < 12; i++) {
+        const coin = document.createElement("div");
+        coin.className = "coin";
+        coin.style.left = (95 + Math.random() * 120) + "px";
+        coin.style.animationDelay = (i * 0.08) + "s";
+        jarArea.appendChild(coin);
+
+        setTimeout(() => coin.remove(), 1600);
+      }
+    }
+
+    function addBadge(text) {
+      const badges = document.getElementById("badges");
+      const badge = document.createElement("div");
+      badge.className = "badge";
+      badge.textContent = text;
+      badges.appendChild(badge);
+    }
+
+    function calculate() {
+      const totalSales = Number(document.getElementById("totalSales").value) || 0;
+      const charityPercent = Number(document.getElementById("charityPercent").value) || 0;
+      const charityGoal = Number(document.getElementById("charityGoal").value) || 50;
+
+      let investors = [];
+      let totalInvested = 0;
+
+      for (let i = 0; i < investorNames.length; i++) {
+        const name = document.getElementById("name" + i).value || "Investor " + (i + 1);
+        const invested = Number(document.getElementById("invest" + i).value) || 0;
+        investors.push({ name, invested });
+        totalInvested += invested;
+      }
+
+      const charityMoney = totalSales * (charityPercent / 100);
+      const profit = totalSales - charityMoney - totalInvested;
+      const activeInvestors = investors.filter(person => person.invested > 0);
+      const profitEach = activeInvestors.length > 0 ? profit / activeInvestors.length : 0;
+
+      document.getElementById("totalCollected").textContent = money(totalSales);
+      document.getElementById("charityMoney").textContent = money(charityMoney);
+      document.getElementById("profitMoney").textContent = money(profit);
+      document.getElementById("profitEach").textContent = money(profitEach);
+      document.getElementById("goalText").textContent = charityGoal.toFixed(0);
+
+      const percentFilled = Math.min(100, charityGoal > 0 ? (charityMoney / charityGoal) * 100 : 0);
+      document.getElementById("jarFill").style.height = percentFilled + "%";
+      document.getElementById("jarLabel").textContent = money(charityMoney) + " donated";
+      document.getElementById("goalFill").style.width = percentFilled + "%";
+      document.getElementById("goalFill").textContent = Math.round(percentFilled) + "%";
+
+      const tableBody = document.getElementById("tableBody");
+      tableBody.innerHTML = "";
+
+      investors.forEach(person => {
+        const personProfit = person.invested > 0 ? profitEach : 0;
+        const totalBack = person.invested + personProfit;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${person.name}</td>
+          <td>${money(person.invested)}</td>
+          <td>${money(personProfit)}</td>
+          <td><strong>${money(totalBack)}</strong></td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      const totalRow = document.createElement("tr");
+      totalRow.innerHTML = `
+        <td><strong>Total</strong></td>
+        <td><strong>${money(totalInvested)}</strong></td>
+        <td><strong>${money(profitEach * activeInvestors.length)}</strong></td>
+        <td><strong>${money(totalInvested + (profitEach * activeInvestors.length))}</strong></td>
+      `;
+      tableBody.appendChild(totalRow);
+
+      const badges = document.getElementById("badges");
+      badges.innerHTML = "";
+
+      if (charityMoney > 0) addBadge("Kind Business ❤️");
+      if (profit > 0) addBadge("Smart Saver 💰");
+      if (totalSales >= 100) addBadge("Math Boss 🧠");
+      if (percentFilled >= 100) addBadge("Charity Champion 🏆");
+      if (activeInvestors.length >= 4) addBadge("Team Cookie Boss 🍪");
+
+      dropCoins();
+    }
+
+    buildInvestorInputs();
+  </script>
+</body>
+</html>
